@@ -196,6 +196,8 @@
   const status = document.getElementById("status");
 
   function render(){
+    const td = document.getElementById("testday");
+    if (td) td.style.display = (unlockedUpTo() === 0 || TEST) ? "" : "none";
     const up = unlockedUpTo();
     const opened = getOpened();
     const t = today();

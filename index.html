@@ -278,10 +278,13 @@
     requestAnimationFrame(()=> makeScratch(d));
   }
 
+  function isPast(d){ if (d === 0) return false; const t=today(); return t.y>YEAR || (t.y===YEAR && t.m===12 && d<t.d); }
   function placeholder(d){
     const el = document.createElement("div");
     el.className = "ph";
-    el.innerHTML = '<div style="font-size:54px">🧶</div><b>The sweater is on its way</b><span>Come back a bit later, it\'s still getting ready.</span>';
+    el.innerHTML = isPast(d)
+      ? '<div style="font-size:54px">😴</div><b>Pyjama day!</b><span>No sweater today. See you tomorrow!</span>'
+      : '<div style="font-size:54px">🧶</div><b>The sweater is on its way</b><span>Come back a bit later, it\'s still getting ready.</span>';
     return el;
   }
 
@@ -332,7 +335,7 @@
         done = true; c.classList.add("done");
         barFill.style.width = "100%";
         if (hasPhoto(d)){ setOpened(d); mHint.textContent = d === 0 ? "It works! See you on December 1st 🎄" : "Here's today's sweater!"; confetti(); }
-        else mHint.textContent = "No photo for this day yet";
+        else mHint.textContent = isPast(d) ? "Pyjama day! 😴" : "No photo for this day yet";
       }
     }
     c.addEventListener("pointerdown", e=>{ down=true; last=null; c.setPointerCapture(e.pointerId); scratchTo(pos(e)); });
